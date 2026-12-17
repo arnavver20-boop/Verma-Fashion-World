@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Verma Fashion World | Premium Menswear</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #171717;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .3s;
+}
+
+.nav-links a:hover {
+    color: #a17b51;
+}
+
+#menu-toggle,
+.menu-icon {
+    display: none;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.12)),
+        url("https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1800") center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #a17b51;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 78px);
+    line-height: 1.08;
+    font-weight: 500;
+}
+
+.hero-description {
+    max-width: 440px;
+    line-height: 1.8;
+    color: #eee;
+    margin: 25px 0 35px;
+    font-size: 15px;
+}
+
+.main-btn,
+.light-btn {
+    display: inline-block;
+    padding: 17px 28px;
+    background: #a17b51;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: #765633;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    text-align: center;
+    padding: 100px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.intro h2,
+.section-heading h2,
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+}
+
+.intro > p:last-child {
+    color: #777;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 80px 7%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+}
+
+.text-link {
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #a17b51;
+    padding-bottom: 7px;
+}
+
+/* COLLECTIONS */
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.collection-card {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+}
+
+.collection-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.collection-card:hover img {
+    transform: scale(1.06);
+}
+
+.collection-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 20px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+}
+
+.collection-label h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.collection-label span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* PRODUCTS */
+
+.products {
+    background: #f8f7f4;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: white;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+.product-info {
+    padding: 22px 18px;
+}
+
+.category {
+    color: #a17b51;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.price {
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+.product-btn {
+    display: block;
+    text-align: center;
+    border: 1px solid #222;
+    padding: 12px 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.product-btn:hover {
+    background: #171717;
+    color: white;
+}
+
+/* PROMOTIONAL BANNER */
+
+.banner {
+    min-height: 450px;
+    background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600") center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px;
+}
+
+.banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.light-btn {
+    background: white;
+    color: #171717;
+}
+
+.light-btn:hover {
+    background: #a17b51;
+    color: white;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.about-content p:not(.eyebrow) {
+    color: #777;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-content .main-btn {
+    margin-top: 15px;
+}
+
+/* CONTACT SECTION */
+
+.contact {
+    background: #f8f7f4;
+    text-align: center;
+}
+
+.contact > p:not(.eyebrow) {
+    color: #777;
+    margin-top: 15px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.contact-item {
+    background: white;
+    padding: 40px 20px;
+}
+
+.contact-item span {
+    color: #a17b51;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.contact-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.contact-item p {
+    color: #777;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.contact-item a {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #a17b51;
+    padding-bottom: 6px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 60px 20px 25px;
+}
+
+.footer-logo {
+    font-size: 22px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+footer > p {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.footer-line {
+    height: 1px;
+    background: #444;
+    margin: 40px 0 25px;
+}
+
+footer .copyright {
+    font-size: 11px;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .collection-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about {
+        gap: 35px;
+    }
+
+    .about-image img {
+        height: 420px;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        height: 72px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo span {
+        font-size: 8px;
+    }
+
+    .menu-icon {
+        display: block;
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 5%;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-links a {
+        padding: 16px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 8% 6%;
+        background-position: 60% center;
+    }
+
+    .intro {
+        padding: 75px 25px;
+    }
+
+    .intro h2,
+    .section-heading h2,
+    .contact h2 {
+        font-size: 32px;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .collection-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .collection-card {
+        height: 260px;
+    }
+
+    .collection-label {
+        padding: 15px 12px;
+    }
+
+    .collection-label h3 {
+        font-size: 18px;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+    .product-info {
+        padding: 15px 10px;
+    }
+
+    .product-info h3 {
+        font-size: 17px;
+    }
+
+    .product-btn {
+        font-size: 9px;
+    }
+
+    .banner {
+        min-height: 350px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-content h2 {
+        font-size: 36px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="#" class="logo">
+        VERMA
+        <span>FASHION WORLD</span>
+    </a>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">☰</label>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">THE NEW MENSWEAR COLLECTION</p>
+
+        <h1>
+            Style is a way<br>
+            to express yourself.
+        </h1>
+
+        <p class="hero-description">
+            Discover timeless fashion, premium outfits and everyday
+            essentials designed for the modern man.
+        </p>
+
+        <a href="#collections" class="main-btn">
+            EXPLORE COLLECTION
+        </a>
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+
+    <p class="eyebrow">VERMA FASHION WORLD</p>
+
+    <h2>Where Elegance Meets Everyday Style</h2>
+
+    <p>
+        From sophisticated formal wear to relaxed casual outfits,
+        find your style with our carefully selected collection.
+    </p>
+
+</section>
+
+<!-- COLLECTIONS -->
+
+<section class="collections section" id="collections">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">EXPLORE OUR STYLE</p>
+            <h2>Our Collections</h2>
+        </div>
+
+        <a href="#products" class="text-link">
+            VIEW ALL PRODUCTS ↗
+        </a>
+
+    </div>
+
+    <div class="collection-grid">
+
+        <a href="#products" class="collection-card">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900" alt="Men's jackets">
+            <div class="collection-label">
+                <h3>Jackets & Coats</h3>
+                <span>EXPLORE ↗</span>
+            </div>
+        </a>
+
+        <a href="#products" class="collection-card">
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=900" alt="Men's formal wear">
+            <div class="collection-label">
+                <h3>Formal Wear</h3>
+                <span>EXPLORE ↗</span>
+            </div>
+        </a>
+
+        <a href="#products" class="collection-card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900" alt="Men's t-shirts">
+            <div class="collection-label">
+                <h3>T-Shirts</h3>
+                <span>EXPLORE ↗</span>
+            </div>
+        </a>
+
+        <a href="#products" class="collection-card">
+            <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=900" alt="Men's suits">
+            <div class="collection-label">
+                <h3>Blazers & Tuxedos</h3>
+                <span>EXPLORE ↗</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="products section" id="products">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">HANDPICKED FOR YOU</p>
+            <h2>Featured Products</h2>
+        </div>
+
+        <p style="color:#777;">Discover our latest styles.</p>
+
+    </div>
+
+    <div class="product-grid">
+
+        <article class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700" alt="Formal shirt">
+
+            <div class="product-info">
+                <p class="category">FORMAL COLLECTION</p>
+                <h3>Classic Formal Shirt</h3>
+                <p class="price">₹1,299</p>
+
+                <a href="https://wa.me/919816065121?text=Hello%2C%20I%20am%20interested%20in%20the%20Classic%20Formal%20Shirt." class="product-btn">
+                    ENQUIRE ON WHATSAPP
+                </a>
+            </div>
+
+        </article>
+
+        <article class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700" alt="Men's jacket">
+
+            <div class="product-info">
+                <p class="category">CASUAL COLLECTION</p>
+                <h3>Premium Casual Jacket</h3>
+                <p class="price">₹2,499</p>
+
+                <a href="https://wa.me/919816065121?text=Hello%2C%20I%20am%20interested%20in%20the%20Premium%20Casual%20Jacket." class="product-btn">
+                    ENQUIRE ON WHATSAPP
+                </a>
+            </div>
+
+        </article>
+
+        <article class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700" alt="Men's t-shirt">
+
+            <div class="product-info">
+                <p class="category">EVERYDAY ESSENTIALS</p>
+                <h3>Essential Cotton T-Shirt</h3>
+                <p class="price">₹799</p>
+
+                <a href="https://wa.me/919816065121?text=Hello%2C%20I%20am%20interested%20in%20the%20Essential%20Cotton%20T-Shirt." class="product-btn">
+                    ENQUIRE ON WHATSAPP
+                </a>
+            </div>
+
+        </article>
+
+        <article class="product-card">
+
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=700" alt="Men's blazer">
+
+            <div class="product-info">
+                <p class="category">PREMIUM COLLECTION</p>
+                <h3>Classic Men's Blazer</h3>
+                <p class="price">₹3,999</p>
+
+                <a href="https://wa.me/919816065121?text=Hello%2C%20I%20am%20interested%20in%20the%20Classic%20Mens%20Blazer." class="product-btn">
+                    ENQUIRE ON WHATSAPP
+                </a>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PROMOTIONAL BANNER -->
+
+<section class="banner">
+
+    <div class="banner-content">
+
+        <p class="eyebrow">DRESS WITH CONFIDENCE</p>
+
+        <h2>
+            Make Every Outfit<br>
+            Count.
+        </h2>
+
+        <a href="#products" class="light-btn">
+            DISCOVER YOUR STYLE
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about section" id="about">
+
+    <div class="about-image">
+
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000" alt="Fashion store interior">
+
+    </div>
+
+    <div class="about-content">
+
+        <p class="eyebrow">OUR STORY</p>
+
+        <h2>Fashion That Defines You.</h2>
+
+        <p>
+            At Verma Fashion World, we believe that great style starts
+            with confidence. We bring together formal elegance and
+            everyday fashion to help you look your best on every occasion.
+        </p>
+
+        <p>
+            From classic shirts and trousers to stylish T-shirts,
+            jackets and premium occasion wear, discover clothing
+            that matches your personality.
+        </p>
+
+        <a href="#contact" class="main-btn">
+            VISIT OUR STORE
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact section" id="contact">
+
+    <p class="eyebrow">WE WOULD LOVE TO SEE YOU</p>
+
+    <h2>Visit Our Store</h2>
+
+    <p>
+        Find your next favourite outfit at Verma Fashion World.
+    </p>
+
+    <div class="contact-grid">
+
+        <div class="contact-item">
+
+            <span>LOCATION</span>
+
+            <h3>Kangra, Himachal Pradesh</h3>
+
+            <p>Rajput Sabha Bhawan, Old Bus Stand, Kangra</p>
+
+            <a href="https://maps.app.goo.gl/yj77pTZ1oAr71Q28A" target="_blank">
+                GET DIRECTIONS ↗
+            </a>
+
+        </div>
+
+        <div class="contact-item">
+
+            <span>CONTACT</span>
+
+            <h3>Let's Connect</h3>
+
+            <p>+91 9816065121</p>
+            <p>+91 8350937441</p>
+
+            <a href="https://wa.me/919816065121" target="_blank">
+                CHAT ON WHATSAPP ↗
+            </a>
+
+        </div>
+
+        <div class="contact-item">
+
+            <span>INSTAGRAM</span>
+
+            <h3>Follow Our Journey</h3>
+
+            <p>@verma.fashionworld</p>
+
+            <a href="https://www.instagram.com/verma.fashionworld/" target="_blank">
+                FOLLOW US ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="#home" class="footer-logo">
+        VERMA FASHION WORLD
+    </a>
+
+    <p>Style is personal. Make it yours.</p>
+
+    <div class="footer-line"></div>
+
+    <p class="copyright">
+        © 2026 Verma Fashion World. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
